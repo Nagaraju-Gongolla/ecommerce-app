@@ -1,6 +1,6 @@
-# Flipkart Microservices - Technical Execution Guide
+# BuyNest Microservices - Technical Execution Guide
 
-This document provides comprehensive step-by-step instructions for running each microservice in the Flipkart e-commerce application using Command Prompt. It covers the complete architecture, configuration requirements, service dependencies, and the end-to-end data flow from user request to system response.
+This document provides comprehensive step-by-step instructions for running each microservice in the BuyNest e-commerce application using Command Prompt. It covers the complete architecture, configuration requirements, service dependencies, and the end-to-end data flow from user request to system response.
 
 ---
 
@@ -18,7 +18,7 @@ This document provides comprehensive step-by-step instructions for running each 
 
 ## Architecture Overview
 
-The Flipkart microservices application follows a **distributed architecture** with the following components:
+The BuyNest microservices application follows a **distributed architecture** with the following components:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────────┐
@@ -91,7 +91,7 @@ The Flipkart microservices application follows a **distributed architecture** wi
 Before starting any microservice, launch the infrastructure using Docker Compose:
 
 ```cmd
-cd C:\Users\nagaraju.g\Documents\flipkart-microservices
+cd C:\Users\nagaraju.g\Documents\buynest-microservices
 docker-compose up -d
 ```
 
@@ -107,11 +107,11 @@ This starts the following infrastructure services:
 ### Database Setup
 
 The docker-compose.yml automatically creates the following databases:
-- `flipkart_user` - User Service data
-- `flipkart_catalog` - Catalog Service data
-- `flipkart_cart` - Cart Service data
-- `flipkart_order` - Order Service data
-- `flipkart_payment` - Payment Service data
+- `buynest_user` - User Service data
+- `buynest_catalog` - Catalog Service data
+- `buynest_cart` - Cart Service data
+- `buynest_order` - Order Service data
+- `buynest_payment` - Payment Service data
 
 ---
 
@@ -163,7 +163,7 @@ Services MUST be started in the following order to ensure proper dependency reso
 Before starting any service, compile the entire project:
 
 ```cmd
-cd C:\Users\nagaraju.g\Documents\flipkart-microservices
+cd C:\Users\nagaraju.g\Documents\buynest-microservices
 mvn clean install -DskipTests
 ```
 
@@ -199,7 +199,7 @@ The **Service Registry** (Netflix Eureka) is the backbone of service discovery i
 #### Start Command
 
 ```cmd
-java -jar C:\Users\nagaraju.g\Documents\flipkart-microservices\service-registry\target\service-registry-1.0.0-SNAPSHOT.jar
+java -jar C:\Users\nagaraju.g\Documents\buynest-microservices\service-registry\target\service-registry-1.0.0-SNAPSHOT.jar
 ```
 
 #### Verification
@@ -224,7 +224,7 @@ The **Config Server** provides centralized configuration management for all micr
 |-----------|-------|-------------|
 | `server.port` | 8888 | Config server port |
 | `spring.application.name` | config-server | Application name |
-| `spring.cloud.config.server.git.uri` | https://github.com/flipkart-config/flipkart-config | Git repository URL |
+| `spring.cloud.config.server.git.uri` | https://github.com/buynest-config/buynest-config | Git repository URL |
 | `spring.cloud.config.server.git.default-label` | main | Default branch |
 | `spring.cloud.config.server.git.search-paths` | '{application}' | Configuration search path pattern |
 
@@ -234,7 +234,7 @@ The **Config Server** provides centralized configuration management for all micr
 #### Start Command
 
 ```cmd
-java -jar C:\Users\nagaraju.g\Documents\flipkart-microservices\config-server\target\config-server-1.0.0-SNAPSHOT.jar
+java -jar C:\Users\nagaraju.g\Documents\buynest-microservices\config-server\target\config-server-1.0.0-SNAPSHOT.jar
 ```
 
 #### Verification
@@ -285,7 +285,7 @@ The API Gateway routes requests as follows:
 #### Start Command
 
 ```cmd
-java -jar C:\Users\nagaraju.g\Documents\flipkart-microservices\api-gateway\target\api-gateway-1.0.0-SNAPSHOT.jar
+java -jar C:\Users\nagaraju.g\Documents\buynest-microservices\api-gateway\target\api-gateway-1.0.0-SNAPSHOT.jar
 ```
 
 #### Verification
@@ -311,18 +311,18 @@ The **User Service** handles all user management and authentication operations. 
 |-----------|-------|-------------|
 | `server.port` | 8081 | Service port |
 | `spring.application.name` | user-service | Application name |
-| `spring.datasource.url` | jdbc:postgresql://localhost:5432/flipkart_user | Database URL |
+| `spring.datasource.url` | jdbc:postgresql://localhost:5432/buynest_user | Database URL |
 | `spring.datasource.username` | postgres | Database username |
 | `spring.datasource.password` | postgres | Database password |
 | `spring.jpa.hibernate.ddl-auto` | update | Hibernate schema update |
 | `spring.jpa.properties.hibernate.dialect` | org.hibernate.dialect.PostgreSQLDialect | Hibernate dialect |
-| `jwt.secret` | flipkart-secret-key-for-jwt-token-generation-must-be-at-least-256-bits-long | JWT signing key |
+| `jwt.secret` | buynest-secret-key-for-jwt-token-generation-must-be-at-least-256-bits-long | JWT signing key |
 | `jwt.expiration` | 86400000 | Token validity (24 hours in ms) |
 | `jwt.refresh-expiration` | 604800000 | Refresh token validity (7 days in ms) |
 
 #### Dependencies
 - Service Registry (Eureka) - port 8761
-- PostgreSQL database (flipkart_user)
+- PostgreSQL database (buynest_user)
 
 #### Database Schema
 - **Users Table**: userId, email, password (encrypted), firstName, lastName, phoneNumber, isActive, createdAt, updatedAt
@@ -331,7 +331,7 @@ The **User Service** handles all user management and authentication operations. 
 #### Start Command
 
 ```cmd
-java -jar C:\Users\nagaraju.g\Documents\flipkart-microservices\user-service\target\user-service-1.0.0-SNAPSHOT.jar
+java -jar C:\Users\nagaraju.g\Documents\buynest-microservices\user-service\target\user-service-1.0.0-SNAPSHOT.jar
 ```
 
 ---
@@ -354,7 +354,7 @@ The **Catalog Service** manages the product catalog including products, categori
 |-----------|-------|-------------|
 | `server.port` | 8082 | Service port |
 | `spring.application.name` | catalog-service | Application name |
-| `spring.datasource.url` | jdbc:postgresql://localhost:5432/flipkart_catalog | Database URL |
+| `spring.datasource.url` | jdbc:postgresql://localhost:5432/buynest_catalog | Database URL |
 | `spring.datasource.username` | postgres | Database username |
 | `spring.datasource.password` | postgres | Database password |
 | `spring.jpa.hibernate.ddl-auto` | update | Hibernate schema update |
@@ -363,13 +363,13 @@ The **Catalog Service** manages the product catalog including products, categori
 
 #### Dependencies
 - Service Registry (Eureka) - port 8761
-- PostgreSQL database (flipkart_catalog)
+- PostgreSQL database (buynest_catalog)
 - Redis cache
 
 #### Start Command
 
 ```cmd
-java -jar C:\Users\nagaraju.g\Documents\flipkart-microservices\catalog-service\target\catalog-service-1.0.0-SNAPSHOT.jar
+java -jar C:\Users\nagaraju.g\Documents\buynest-microservices\catalog-service\target\catalog-service-1.0.0-SNAPSHOT.jar
 ```
 
 ---
@@ -391,7 +391,7 @@ The **Cart Service** manages the shopping cart functionality, allowing users to 
 |-----------|-------|-------------|
 | `server.port` | 8083 | Service port |
 | `spring.application.name` | cart-service | Application name |
-| `spring.datasource.url` | jdbc:postgresql://localhost:5432/flipkart_cart | Database URL |
+| `spring.datasource.url` | jdbc:postgresql://localhost:5432/buynest_cart | Database URL |
 | `spring.datasource.username` | postgres | Database username |
 | `spring.datasource.password` | postgres | Database password |
 | `spring.jpa.hibernate.ddl-auto` | update | Hibernate schema update |
@@ -402,13 +402,13 @@ The Cart Service communicates with:
 
 #### Dependencies
 - Service Registry (Eureka) - port 8761
-- PostgreSQL database (flipkart_cart)
+- PostgreSQL database (buynest_cart)
 - Catalog Service (for product verification)
 
 #### Start Command
 
 ```cmd
-java -jar C:\Users\nagaraju.g\Documents\flipkart-microservices\cart-service\target\cart-service-1.0.0-SNAPSHOT.jar
+java -jar C:\Users\nagaraju.g\Documents\buynest-microservices\cart-service\target\cart-service-1.0.0-SNAPSHOT.jar
 ```
 
 ---
@@ -430,7 +430,7 @@ The **Order Service** handles order processing from creation through fulfillment
 |-----------|-------|-------------|
 | `server.port` | 8084 | Service port |
 | `spring.application.name` | order-service | Application name |
-| `spring.datasource.url` | jdbc:postgresql://localhost:5432/flipkart_order | Database URL |
+| `spring.datasource.url` | jdbc:postgresql://localhost:5432/buynest_order | Database URL |
 | `spring.datasource.username` | postgres | Database username |
 | `spring.datasource.password` | postgres | Database password |
 | `spring.jpa.hibernate.ddl-auto` | update | Hibernate schema update |
@@ -450,13 +450,13 @@ The Order Service communicates with:
 
 #### Dependencies
 - Service Registry (Eureka) - port 8761
-- PostgreSQL database (flipkart_order)
+- PostgreSQL database (buynest_order)
 - User Service, Cart Service, Catalog Service
 
 #### Start Command
 
 ```cmd
-java -jar C:\Users\nagaraju.g\Documents\flipkart-microservices\order-service\target\order-service-1.0.0-SNAPSHOT.jar
+java -jar C:\Users\nagaraju.g\Documents\buynest-microservices\order-service\target\order-service-1.0.0-SNAPSHOT.jar
 ```
 
 ---
@@ -478,7 +478,7 @@ The **Payment Service** handles payment processing including multiple payment me
 |-----------|-------|-------------|
 | `server.port` | 8085 | Service port |
 | `spring.application.name` | payment-service | Application name |
-| `spring.datasource.url` | jdbc:postgresql://localhost:5432/flipkart_payment | Database URL |
+| `spring.datasource.url` | jdbc:postgresql://localhost:5432/buynest_payment | Database URL |
 | `spring.datasource.username` | postgres | Database username |
 | `spring.datasource.password` | postgres | Database password |
 | `spring.jpa.hibernate.ddl-auto` | update | Hibernate schema update |
@@ -496,13 +496,13 @@ The Payment Service communicates with:
 
 #### Dependencies
 - Service Registry (Eureka) - port 8761
-- PostgreSQL database (flipkart_payment)
+- PostgreSQL database (buynest_payment)
 - Order Service (for order verification)
 
 #### Start Command
 
 ```cmd
-java -jar C:\Users\nagaraju.g\Documents\flipkart-microservices\payment-service\target\payment-service-1.0.0-SNAPSHOT.jar
+java -jar C:\Users\nagaraju.g\Documents\buynest-microservices\payment-service\target\payment-service-1.0.0-SNAPSHOT.jar
 ```
 
 ---
@@ -519,7 +519,7 @@ spring:
   application:
     name: user-service
   datasource:
-    url: jdbc:postgresql://localhost:5432/flipkart_user
+    url: jdbc:postgresql://localhost:5432/buynest_user
     username: postgres
     password: postgres
     driver-class-name: org.postgresql.Driver
@@ -541,7 +541,7 @@ eureka:
     prefer-ip-address: true
 
 jwt:
-  secret: flipkart-secret-key-for-jwt-token-generation-must-be-at-least-256-bits-long
+  secret: buynest-secret-key-for-jwt-token-generation-must-be-at-least-256-bits-long
   expiration: 86400000
   refresh-expiration: 604800000
 
@@ -571,7 +571,7 @@ spring:
   application:
     name: catalog-service
   datasource:
-    url: jdbc:postgresql://localhost:5432/flipkart_catalog
+    url: jdbc:postgresql://localhost:5432/buynest_catalog
     username: postgres
     password: postgres
     driver-class-name: org.postgresql.Driver
@@ -827,11 +827,11 @@ management:
 | 1 | Service Registry | 8761 | N/A | `java -jar service-registry/target/service-registry-1.0.0-SNAPSHOT.jar` |
 | 2 | Config Server | 8888 | N/A | `java -jar config-server/target/config-server-1.0.0-SNAPSHOT.jar` |
 | 3 | API Gateway | 8080 | N/A | `java -jar api-gateway/target/api-gateway-1.0.0-SNAPSHOT.jar` |
-| 4 | User Service | 8081 | flipkart_user | `java -jar user-service/target/user-service-1.0.0-SNAPSHOT.jar` |
-| 5 | Catalog Service | 8082 | flipkart_catalog | `java -jar catalog-service/target/catalog-service-1.0.0-SNAPSHOT.jar` |
-| 6 | Cart Service | 8083 | flipkart_cart | `java -jar cart-service/target/cart-service-1.0.0-SNAPSHOT.jar` |
-| 7 | Order Service | 8084 | flipkart_order | `java -jar order-service/target/order-service-1.0.0-SNAPSHOT.jar` |
-| 8 | Payment Service | 8085 | flipkart_payment | `java -jar payment-service/target/payment-service-1.0.0-SNAPSHOT.jar` |
+| 4 | User Service | 8081 | buynest_user | `java -jar user-service/target/user-service-1.0.0-SNAPSHOT.jar` |
+| 5 | Catalog Service | 8082 | buynest_catalog | `java -jar catalog-service/target/catalog-service-1.0.0-SNAPSHOT.jar` |
+| 6 | Cart Service | 8083 | buynest_cart | `java -jar cart-service/target/cart-service-1.0.0-SNAPSHOT.jar` |
+| 7 | Order Service | 8084 | buynest_order | `java -jar order-service/target/order-service-1.0.0-SNAPSHOT.jar` |
+| 8 | Payment Service | 8085 | buynest_payment | `java -jar payment-service/target/payment-service-1.0.0-SNAPSHOT.jar` |
 
 ---
 
@@ -854,7 +854,7 @@ management:
 ### Kafka Connection Errors
 - Verify Kafka container is running: `docker ps`
 - Check Kafka is accessible on port 9092
-- Review Kafka logs: `docker logs flipkart-kafka`
+- Review Kafka logs: `docker logs buynest-kafka`
 
 ---
 

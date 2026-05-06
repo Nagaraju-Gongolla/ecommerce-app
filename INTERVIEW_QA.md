@@ -1,4 +1,4 @@
-# Flipkart E-Commerce Microservices - Interview Questions & Answers
+# BuyNest E-Commerce Microservices - Interview Questions & Answers
 
 ## Document Information
 
@@ -382,7 +382,7 @@ public class DatabaseConfig {
     @Bean
     public DataSource dataSource() {
         HikariDataSource dataSource = new HikariDataSource();
-        dataSource.setJdbcUrl("jdbc:postgresql://localhost:5432/flipkart_user");
+        dataSource.setJdbcUrl("jdbc:postgresql://localhost:5432/buynest_user");
         dataSource.setUsername("postgres");
         dataSource.setPassword("postgres");
         dataSource.setMaximumPoolSize(10);
@@ -516,7 +516,7 @@ public class UserService {
 **application.yml:**
 ```yaml
 app:
-  name: flipkart-user-service
+  name: buynest-user-service
   feature:
     enabled: true
 ```
@@ -670,7 +670,7 @@ A: `@Aspect` marks a class as an Aspect - a modularization of a cross-cutting co
 @Component
 public class LoggingAspect {
     
-    @Before("execution(* com.flipkart.service.*.*(..))")
+    @Before("execution(* com.buynest.service.*.*(..))")
     public void logBefore(JoinPoint joinPoint) {
         System.out.println("Executing: " + joinPoint.getSignature());
     }
@@ -691,15 +691,15 @@ A: Pointcut expressions define which join points to intercept:
 public class ServiceAspect {
     
     // Method execution in service package
-    @Pointcut("execution(* com.flipkart.service.*.*(..))")
+    @Pointcut("execution(* com.buynest.service.*.*(..))")
     public void serviceMethods() {}
     
     // All methods in a class
-    @Pointcut("execution(* com.flipkart.service.UserService.*(..))")
+    @Pointcut("execution(* com.buynest.service.UserService.*(..))")
     public void userServiceMethods() {}
     
     // Methods with specific annotation
-    @Pointcut("@annotation(com.flipkart.annotation.Transactional)")
+    @Pointcut("@annotation(com.buynest.annotation.Transactional)")
     public void annotatedMethods() {}
     
     // Bean names matching pattern
@@ -707,7 +707,7 @@ public class ServiceAspect {
     public void serviceBeans() {}
     
     // Within a package
-    @Pointcut("within(com.flipkart.service..*)")
+    @Pointcut("within(com.buynest.service..*)")
     public void inServicePackage() {}
     
     // Combined pointcuts
@@ -730,31 +730,31 @@ A: Advice annotations define when to execute the advice:
 public class PerformanceAspect {
     
     // @Before: Runs before method execution
-    @Before("execution(* com.flipkart.service.*.*(..))")
+    @Before("execution(* com.buynest.service.*.*(..))")
     public void beforeAdvice(JoinPoint joinPoint) {
         System.out.println("Before: " + joinPoint.getSignature());
     }
     
     // @After: Runs after method execution (finally)
-    @After("execution(* com.flipkart.service.*.*(..))")
+    @After("execution(* com.buynest.service.*.*(..))")
     public void afterAdvice(JoinPoint joinPoint) {
         System.out.println("After: " + joinPoint.getSignature());
     }
     
     // @AfterReturning: Runs after successful execution
-    @AfterReturning(pointcut = "execution(* com.flipkart.service.*.*(..))", returning = "result")
+    @AfterReturning(pointcut = "execution(* com.buynest.service.*.*(..))", returning = "result")
     public void afterReturningAdvice(JoinPoint joinPoint, Object result) {
         System.out.println("Returned: " + result);
     }
     
     // @AfterThrowing: Runs on exception
-    @AfterThrowing(pointcut = "execution(* com.flipkart.service.*.*(..))", throwing = "exception")
+    @AfterThrowing(pointcut = "execution(* com.buynest.service.*.*(..))", throwing = "exception")
     public void afterThrowingAdvice(JoinPoint joinPoint, Exception exception) {
         System.out.println("Exception: " + exception.getMessage());
     }
     
     // @Around: Complete control over execution
-    @Around("execution(* com.flipkart.service.*.*(..))")
+    @Around("execution(* com.buynest.service.*.*(..))")
     public Object aroundAdvice(ProceedingJoinPoint joinPoint) throws Throwable {
         long start = System.currentTimeMillis();
         
@@ -1521,7 +1521,7 @@ filter {
 output {
   elasticsearch {
     hosts => ["localhost:9200"]
-    index => "flipkart-%{service}-%{+YYYY.MM.dd}"
+    index => "buynest-%{service}-%{+YYYY.MM.dd}"
   }
 }
 ```
@@ -1881,7 +1881,7 @@ public class CorsConfig {
         
         config.setAllowCredentials(true);
         config.addAllowedOrigin("http://localhost:3000");
-        config.addAllowedOrigin("https://flipkart.com");
+        config.addAllowedOrigin("https://buynest.com");
         config.addAllowedHeader("*");
         config.addAllowedMethod("*");
         config.setMaxAge(3600L);
@@ -2091,7 +2091,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_MULTIPLE_DATABASES: flipkart_user,flipkart_catalog
+      POSTGRES_MULTIPLE_DATABASES: buynest_user,buynest_catalog
     ports:
       - "5432:5432"
     volumes:
@@ -2342,7 +2342,7 @@ spring:
       connection-timeout: 30000
       idle-timeout: 600000
       max-lifetime: 1800000
-      pool-name: FlipkartHikariCP
+      pool-name: buynestHikariCP
 ```
 
 ---

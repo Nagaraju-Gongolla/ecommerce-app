@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: buynest-postgres
+    environment:
+      POSTGRES_USER: buynest
+      POSTGRES_PASSWORD: buynest123
+      POSTGRES_DB: buynest_ecommerce
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schemas.sql:/docker-entrypoint-initdb.d/01-schemas.sql
+      - ./database/seed-data.sql:/docker-entrypoint-initdb.d/02-seed-data.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U buynest"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - buynest-network
+
+  # PgAdmin for database management (optional)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: buynest-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@buynest.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - postgres
+    networks:
+      - buynest-network
+
+volumes:
+  postgres_data:
+  pgadmin_data:
+
+networks:
+  buynest-network:
+    driver: bridge

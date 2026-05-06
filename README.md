@@ -1,6 +1,6 @@
-# Flipkart E-Commerce Microservices Application
+# BuyNest E-Commerce Microservices Application
 
-A comprehensive Flipkart e-commerce application replica built with Spring Boot microservices architecture. This application demonstrates a production-ready e-commerce platform with complete user authentication, product catalog, shopping cart, order processing, and payment handling.
+A comprehensive BuyNest e-commerce application replica built with Spring Boot microservices architecture. This application demonstrates a production-ready e-commerce platform with complete user authentication, product catalog, shopping cart, order processing, and payment handling.
 
 ## Table of Contents
 
@@ -81,11 +81,11 @@ This application follows a **microservices architecture** pattern with the follo
 | Service Registry | 8761 | N/A | Service discovery |
 | Config Server | 8888 | N/A | Configuration management |
 | API Gateway | 8080 | N/A | Entry point, routing |
-| User Service | 8081 | flipkart_user | Authentication, user management |
-| Catalog Service | 8082 | flipkart_catalog | Products, categories, reviews |
-| Cart Service | 8083 | flipkart_cart | Shopping cart |
-| Order Service | 8084 | flipkart_order | Order processing |
-| Payment Service | 8085 | flipkart_payment | Payment processing |
+| User Service | 8081 | buynest_user | Authentication, user management |
+| Catalog Service | 8082 | buynest_catalog | Products, categories, reviews |
+| Cart Service | 8083 | buynest_cart | Shopping cart |
+| Order Service | 8084 | buynest_order | Order processing |
+| Payment Service | 8085 | buynest_payment | Payment processing |
 
 ---
 
@@ -223,7 +223,7 @@ spring:
     config:
       server:
         git:
-          uri: https://github.com/flipkart-config/flipkart-config
+          uri: https://github.com/buynest-config/buynest-config
           default-label: main
           search-paths: '{application}'
 ```
@@ -251,20 +251,20 @@ spring:
 **Key Components**:
 
 **Entities**:
-- [`User`](user-service/src/main/java/com/flipkart/user/entity/User.java) - Core user entity with fields: userId, email, password (encrypted), firstName, lastName, phoneNumber, isActive, timestamps
-- [`Address`](user-service/src/main/java/com/flipkart/user/entity/Address.java) - Address entity with: addressId, addressType, streetAddress, landmark, city, state, pincode, country, phoneNumber, isDefault
+- [`User`](user-service/src/main/java/com/buynest/user/entity/User.java) - Core user entity with fields: userId, email, password (encrypted), firstName, lastName, phoneNumber, isActive, timestamps
+- [`Address`](user-service/src/main/java/com/buynest/user/entity/Address.java) - Address entity with: addressId, addressType, streetAddress, landmark, city, state, pincode, country, phoneNumber, isDefault
 
 **Controllers**:
-- [`UserController`](user-service/src/main/java/com/flipkart/user/controller/UserController.java) - REST endpoints for user operations
+- [`UserController`](user-service/src/main/java/com/buynest/user/controller/UserController.java) - REST endpoints for user operations
 
 **Services**:
-- [`UserService`](user-service/src/main/java/com/flipkart/user/service/UserService.java) - Business logic for user operations
+- [`UserService`](user-service/src/main/java/com/buynest/user/service/UserService.java) - Business logic for user operations
 
 **Repositories**:
 - UserRepository - JPA repository for User entity
 - AddressRepository - JPA repository for Address entity
 
-**Database**: PostgreSQL (flipkart_user database)
+**Database**: PostgreSQL (buynest_user database)
 
 **Configuration Details**:
 ```yaml
@@ -273,7 +273,7 @@ server:
 
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/flipkart_user
+    url: jdbc:postgresql://localhost:5432/buynest_user
     username: postgres
     password: postgres
   jpa:
@@ -281,7 +281,7 @@ spring:
       ddl-auto: update
 
 jwt:
-  secret: flipkart-secret-key-for-jwt-token-generation-must-be-at-least-256-bits-long
+  secret: buynest-secret-key-for-jwt-token-generation-must-be-at-least-256-bits-long
   expiration: 86400000        # 24 hours in milliseconds
   refresh-expiration: 604800000  # 7 days in milliseconds
 ```
@@ -324,7 +324,7 @@ jwt:
 - Redis integration for product listings
 - TTL-based cache expiration
 
-**Database**: PostgreSQL (flipkart_catalog database)
+**Database**: PostgreSQL (buynest_catalog database)
 
 **Configuration Details**:
 ```yaml
@@ -333,7 +333,7 @@ server:
 
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/flipkart_catalog
+    url: jdbc:postgresql://localhost:5432/buynest_catalog
   jpa:
     hibernate:
       ddl-auto: update
@@ -372,15 +372,15 @@ eureka:
 **Key Components**:
 
 **DTOs**:
-- [`AddToCartRequest`](common-dto/src/main/java/com/flipkart/dto/cart/AddToCartRequest.java) - Request to add item
-- [`CartItemResponse`](common-dto/src/main/java/com/flipkart/dto/cart/CartItemResponse.java) - Cart item representation
-- [`CartResponse`](common-dto/src/main/java/com/flipkart/dto/cart/CartResponse.java) - Complete cart
+- [`AddToCartRequest`](common-dto/src/main/java/com/buynest/dto/cart/AddToCartRequest.java) - Request to add item
+- [`CartItemResponse`](common-dto/src/main/java/com/buynest/dto/cart/CartItemResponse.java) - Cart item representation
+- [`CartResponse`](common-dto/src/main/java/com/buynest/dto/cart/CartResponse.java) - Complete cart
 
 **Services**:
 - CartService - Cart business logic
 - CartItemService - Individual item operations
 
-**Database**: PostgreSQL (flipkart_cart database)
+**Database**: PostgreSQL (buynest_cart database)
 
 **Configuration Details**:
 ```yaml
@@ -389,7 +389,7 @@ server:
 
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/flipkart_cart
+    url: jdbc:postgresql://localhost:5432/buynest_cart
   jpa:
     hibernate:
       ddl-auto: update
@@ -418,9 +418,9 @@ spring:
 **Key Components**:
 
 **DTOs**:
-- [`OrderRequest`](common-dto/src/main/java/com/flipkart/dto/order/OrderRequest.java) - Order placement request
-- [`OrderResponse`](common-dto/src/main/java/com/flipkart/dto/order/OrderResponse.java) - Order details
-- [`OrderItemResponse`](common-dto/src/main/java/com/flipkart/dto/order/OrderItemResponse.java) - Individual order item
+- [`OrderRequest`](common-dto/src/main/java/com/buynest/dto/order/OrderRequest.java) - Order placement request
+- [`OrderResponse`](common-dto/src/main/java/com/buynest/dto/order/OrderResponse.java) - Order details
+- [`OrderItemResponse`](common-dto/src/main/java/com/buynest/dto/order/OrderItemResponse.java) - Individual order item
 
 **Entities** (implied):
 - Order - orderId, orderNumber, userId, items, shippingAddress, paymentMethod, orderStatus, paymentStatus, totals
@@ -433,7 +433,7 @@ PENDING → CONFIRMED → PROCESSING → SHIPPED → DELIVERED
                    CANCELLED
 ```
 
-**Database**: PostgreSQL (flipkart_order database)
+**Database**: PostgreSQL (buynest_order database)
 
 **Configuration Details**:
 ```yaml
@@ -442,7 +442,7 @@ server:
 
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/flipkart_order
+    url: jdbc:postgresql://localhost:5432/buynest_order
   jpa:
     hibernate:
       ddl-auto: update
@@ -470,8 +470,8 @@ spring:
 **Key Components**:
 
 **DTOs**:
-- [`PaymentRequest`](common-dto/src/main/java/com/flipkart/dto/payment/PaymentRequest.java) - Payment request
-- [`PaymentResponse`](common-dto/src/main/java/com/flipkart/dto/payment/PaymentResponse.java) - Payment result
+- [`PaymentRequest`](common-dto/src/main/java/com/buynest/dto/payment/PaymentRequest.java) - Payment request
+- [`PaymentResponse`](common-dto/src/main/java/com/buynest/dto/payment/PaymentResponse.java) - Payment result
 
 **Supported Payment Methods**:
 - Credit/Debit Card
@@ -485,7 +485,7 @@ PENDING → PROCESSING → COMPLETED/FAILED
          REFUNDED
 ```
 
-**Database**: PostgreSQL (flipkart_payment database)
+**Database**: PostgreSQL (buynest_payment database)
 
 **Configuration Details**:
 ```yaml
@@ -494,7 +494,7 @@ server:
 
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/flipkart_payment
+    url: jdbc:postgresql://localhost:5432/buynest_payment
   jpa:
     hibernate:
       ddl-auto: update
@@ -518,37 +518,37 @@ spring:
 **Key DTOs**:
 
 **User DTOs**:
-- [`UserRegistrationRequest`](common-dto/src/main/java/com/flipkart/dto/user/UserRegistrationRequest.java) - Registration payload
-- [`UserLoginRequest`](common-dto/src/main/java/com/flipkart/dto/user/UserLoginRequest.java) - Login credentials
-- [`UserResponse`](common-dto/src/main/java/com/flipkart/dto/user/UserResponse.java) - User data
-- [`JwtResponse`](common-dto/src/main/java/com/flipkart/dto/user/JwtResponse.java) - JWT token response
-- [`AddressRequest`](common-dto/src/main/java/com/flipkart/dto/user/AddressRequest.java) - Address input
-- [`AddressResponse`](common-dto/src/main/java/com/flipkart/dto/user/AddressResponse.java) - Address data
+- [`UserRegistrationRequest`](common-dto/src/main/java/com/buynest/dto/user/UserRegistrationRequest.java) - Registration payload
+- [`UserLoginRequest`](common-dto/src/main/java/com/buynest/dto/user/UserLoginRequest.java) - Login credentials
+- [`UserResponse`](common-dto/src/main/java/com/buynest/dto/user/UserResponse.java) - User data
+- [`JwtResponse`](common-dto/src/main/java/com/buynest/dto/user/JwtResponse.java) - JWT token response
+- [`AddressRequest`](common-dto/src/main/java/com/buynest/dto/user/AddressRequest.java) - Address input
+- [`AddressResponse`](common-dto/src/main/java/com/buynest/dto/user/AddressResponse.java) - Address data
 
 **Catalog DTOs**:
-- [`ProductRequest`](common-dto/src/main/java/com/flipkart/dto/catalog/ProductRequest.java) - Product input
-- [`ProductResponse`](common-dto/src/main/java/com/flipkart/dto/catalog/ProductResponse.java) - Product data
-- [`CategoryRequest`](common-dto/src/main/java/com/flipkart/dto/catalog/CategoryRequest.java) - Category input
-- [`CategoryResponse`](common-dto/src/main/java/com/flipkart/dto/catalog/CategoryResponse.java) - Category data
-- [`ReviewRequest`](common-dto/src/main/java/com/flipkart/dto/catalog/ReviewRequest.java) - Review input
-- [`ReviewResponse`](common-dto/src/main/java/com/flipkart/dto/catalog/ReviewResponse.java) - Review data
+- [`ProductRequest`](common-dto/src/main/java/com/buynest/dto/catalog/ProductRequest.java) - Product input
+- [`ProductResponse`](common-dto/src/main/java/com/buynest/dto/catalog/ProductResponse.java) - Product data
+- [`CategoryRequest`](common-dto/src/main/java/com/buynest/dto/catalog/CategoryRequest.java) - Category input
+- [`CategoryResponse`](common-dto/src/main/java/com/buynest/dto/catalog/CategoryResponse.java) - Category data
+- [`ReviewRequest`](common-dto/src/main/java/com/buynest/dto/catalog/ReviewRequest.java) - Review input
+- [`ReviewResponse`](common-dto/src/main/java/com/buynest/dto/catalog/ReviewResponse.java) - Review data
 
 **Cart DTOs**:
-- [`AddToCartRequest`](common-dto/src/main/java/com/flipkart/dto/cart/AddToCartRequest.java) - Add to cart payload
-- [`CartItemResponse`](common-dto/src/main/java/com/flipkart/dto/cart/CartItemResponse.java) - Cart item
-- [`CartResponse`](common-dto/src/main/java/com/flipkart/dto/cart/CartResponse.java) - Full cart
+- [`AddToCartRequest`](common-dto/src/main/java/com/buynest/dto/cart/AddToCartRequest.java) - Add to cart payload
+- [`CartItemResponse`](common-dto/src/main/java/com/buynest/dto/cart/CartItemResponse.java) - Cart item
+- [`CartResponse`](common-dto/src/main/java/com/buynest/dto/cart/CartResponse.java) - Full cart
 
 **Order DTOs**:
-- [`OrderRequest`](common-dto/src/main/java/com/flipkart/dto/order/OrderRequest.java) - Order placement
-- [`OrderResponse`](common-dto/src/main/java/com/flipkart/dto/order/OrderResponse.java) - Order data
-- [`OrderItemResponse`](common-dto/src/main/java/com/flipkart/dto/order/OrderItemResponse.java) - Order item
+- [`OrderRequest`](common-dto/src/main/java/com/buynest/dto/order/OrderRequest.java) - Order placement
+- [`OrderResponse`](common-dto/src/main/java/com/buynest/dto/order/OrderResponse.java) - Order data
+- [`OrderItemResponse`](common-dto/src/main/java/com/buynest/dto/order/OrderItemResponse.java) - Order item
 
 **Payment DTOs**:
-- [`PaymentRequest`](common-dto/src/main/java/com/flipkart/dto/payment/PaymentRequest.java) - Payment details
-- [`PaymentResponse`](common-dto/src/main/java/com/flipkart/dto/payment/PaymentResponse.java) - Payment result
+- [`PaymentRequest`](common-dto/src/main/java/com/buynest/dto/payment/PaymentRequest.java) - Payment details
+- [`PaymentResponse`](common-dto/src/main/java/com/buynest/dto/payment/PaymentResponse.java) - Payment result
 
 **Common DTOs**:
-- [`ApiResponse`](common-dto/src/main/java/com/flipkart/dto/ApiResponse.java) - Standard API response wrapper
+- [`ApiResponse`](common-dto/src/main/java/com/buynest/dto/ApiResponse.java) - Standard API response wrapper
 
 ### Common Utils Module
 
@@ -558,16 +558,16 @@ spring:
 
 **Key Components**:
 
-**JWT Utilities** ([`JwtUtils.java`](common-utils/src/main/java/com/flipkart/utils/JwtUtils.java)):
+**JWT Utilities** ([`JwtUtils.java`](common-utils/src/main/java/com/buynest/utils/JwtUtils.java)):
 - Token generation with user claims
 - Token validation and parsing
 - Extract user information from tokens
 - Configurable expiration times
 
 **Exception Handling**:
-- [`GlobalExceptionHandler`](common-utils/src/main/java/com/flipkart/exception/GlobalExceptionHandler.java) - Centralized exception handling
-- [`BadRequestException`](common-utils/src/main/java/com/flipkart/exception/BadRequestException.java) - 400 errors
-- [`ResourceNotFoundException`](common-utils/src/main/java/com/flipkart/exception/ResourceNotFoundException.java) - 404 errors
+- [`GlobalExceptionHandler`](common-utils/src/main/java/com/buynest/exception/GlobalExceptionHandler.java) - Centralized exception handling
+- [`BadRequestException`](common-utils/src/main/java/com/buynest/exception/BadRequestException.java) - 400 errors
+- [`ResourceNotFoundException`](common-utils/src/main/java/com/buynest/exception/ResourceNotFoundException.java) - 404 errors
 
 ---
 
@@ -671,11 +671,11 @@ Services can communicate asynchronously using **Apache Kafka** for:
 **Pattern**: Each microservice owns its own database schema.
 
 **Databases Created**:
-- `flipkart_user` - User Service
-- `flipkart_catalog` - Catalog Service
-- `flipkart_cart` - Cart Service
-- `flipkart_order` - Order Service
-- `flipkart_payment` - Payment Service
+- `buynest_user` - User Service
+- `buynest_catalog` - Catalog Service
+- `buynest_cart` - Cart Service
+- `buynest_order` - Order Service
+- `buynest_payment` - Payment Service
 
 **Rationale**:
 - **Loose Coupling**: Services are independent; database failures don't cascade
@@ -763,11 +763,11 @@ Services can communicate asynchronously using **Apache Kafka** for:
 | Property | Value | Description |
 |----------|-------|-------------|
 | `server.port` | 8081 | Service port |
-| `spring.datasource.url` | jdbc:postgresql://localhost:5432/flipkart_user | Database URL |
+| `spring.datasource.url` | jdbc:postgresql://localhost:5432/buynest_user | Database URL |
 | `spring.datasource.username` | postgres | Database username |
 | `spring.datasource.password` | postgres | Database password |
 | `spring.jpa.hibernate.ddl-auto` | update | Hibernate auto schema |
-| `jwt.secret` | flipkart-secret-key... | JWT signing key |
+| `jwt.secret` | buynest-secret-key... | JWT signing key |
 | `jwt.expiration` | 86400000 | Token validity (24h) |
 | `jwt.refresh-expiration` | 604800000 | Refresh token validity (7d) |
 
@@ -776,7 +776,7 @@ Services can communicate asynchronously using **Apache Kafka** for:
 | Property | Value | Description |
 |----------|-------|-------------|
 | `server.port` | 8082 | Service port |
-| `spring.datasource.url` | jdbc:postgresql://localhost:5432/flipkart_catalog | Database URL |
+| `spring.datasource.url` | jdbc:postgresql://localhost:5432/buynest_catalog | Database URL |
 | `spring.data.redis.host` | localhost | Redis host |
 | `spring.data.redis.port` | 6379 | Redis port |
 
@@ -785,21 +785,21 @@ Services can communicate asynchronously using **Apache Kafka** for:
 | Property | Value | Description |
 |----------|-------|-------------|
 | `server.port` | 8083 | Service port |
-| `spring.datasource.url` | jdbc:postgresql://localhost:5432/flipkart_cart | Database URL |
+| `spring.datasource.url` | jdbc:postgresql://localhost:5432/buynest_cart | Database URL |
 
 ### Order Service
 
 | Property | Value | Description |
 |----------|-------|-------------|
 | `server.port` | 8084 | Service port |
-| `spring.datasource.url` | jdbc:postgresql://localhost:5432/flipkart_order | Database URL |
+| `spring.datasource.url` | jdbc:postgresql://localhost:5432/buynest_order | Database URL |
 
 ### Payment Service
 
 | Property | Value | Description |
 |----------|-------|-------------|
 | `server.port` | 8085 | Service port |
-| `spring.datasource.url` | jdbc:postgresql://localhost:5432/flipkart_payment | Database URL |
+| `spring.datasource.url` | jdbc:postgresql://localhost:5432/buynest_payment | Database URL |
 
 ---
 
@@ -1063,7 +1063,7 @@ Client                           API Gateway            Payment Service       Or
 #### 1. Start Infrastructure Services
 
 ```bash
-cd flipkart-microservices
+cd buynest-microservices
 docker-compose up -d
 ```
 

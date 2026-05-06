@@ -5,8 +5,8 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>com.flipkart</groupId>
-        <artifactId>flipkart-microservices</artifactId>
+        <groupId>com.buynest</groupId>
+        <artifactId>buynest-microservices</artifactId>
         <version>1.0.0-SNAPSHOT</version>
     </parent>
 
@@ -22,6 +22,10 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.cloud</groupId>
@@ -40,12 +44,26 @@
             <artifactId>lombok</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.flipkart</groupId>
+            <groupId>com.buynest</groupId>
             <artifactId>common-dto</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.flipkart</groupId>
+            <groupId>com.buynest</groupId>
             <artifactId>common-utils</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <scope>runtime</scope>
         </dependency>
     </dependencies>
 </project>

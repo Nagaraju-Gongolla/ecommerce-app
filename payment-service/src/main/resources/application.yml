@@ -5,7 +5,7 @@ spring:
   application:
     name: payment-service
   datasource:
-    url: jdbc:postgresql://localhost:5432/flipkart_payment
+    url: jdbc:postgresql://localhost:5432/buynest_payment
     username: postgres
     password: postgres
   jpa:

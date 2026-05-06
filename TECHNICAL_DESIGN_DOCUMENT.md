@@ -1,4 +1,4 @@
-# Flipkart E-Commerce Microservices - Technical Design Document
+# BuyNest E-Commerce Microservices - Technical Design Document
 
 ## Document Information
 
@@ -33,7 +33,7 @@
 
 ## 1.1 System Architecture Overview
 
-The Flipkart E-Commerce application follows a **Microservices Architecture Pattern** with the following characteristics:
+The BuyNest E-Commerce application follows a **Microservices Architecture Pattern** with the following characteristics:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -176,11 +176,11 @@ Based on the codebase analysis, the following 8 microservices have been identifi
 | 1 | Service Registry | 8761 | N/A | Service discovery and registration |
 | 2 | Config Server | 8888 | N/A | Centralized configuration management |
 | 3 | API Gateway | 8080 | N/A | Entry point, routing, security |
-| 4 | User Service | 8081 | flipkart_user | Authentication, user management |
-| 5 | Catalog Service | 8082 | flipkart_catalog | Products, categories, reviews |
-| 6 | Cart Service | 8083 | flipkart_cart | Shopping cart management |
-| 7 | Order Service | 8084 | flipkart_order | Order processing |
-| 8 | Payment Service | 8085 | flipkart_payment | Payment processing |
+| 4 | User Service | 8081 | buynest_user | Authentication, user management |
+| 5 | Catalog Service | 8082 | buynest_catalog | Products, categories, reviews |
+| 6 | Cart Service | 8083 | buynest_cart | Shopping cart management |
+| 7 | Order Service | 8084 | buynest_order | Order processing |
+| 8 | Payment Service | 8085 | buynest_payment | Payment processing |
 
 ### Proposed Additional Services
 
@@ -1497,7 +1497,7 @@ components:
 
 ## 2.3 Database Schema Designs
 
-### 2.3.1 User Service Database (flipkart_user)
+### 2.3.1 User Service Database (buynest_user)
 
 #### ER Diagram
 
@@ -1587,7 +1587,7 @@ components:
 
 ---
 
-### 2.3.2 Catalog Service Database (flipkart_catalog)
+### 2.3.2 Catalog Service Database (buynest_catalog)
 
 #### Proposed ER Diagram
 
@@ -1694,7 +1694,7 @@ components:
 
 ---
 
-### 2.3.3 Cart Service Database (flipkart_cart)
+### 2.3.3 Cart Service Database (buynest_cart)
 
 #### Proposed ER Diagram
 
@@ -1754,7 +1754,7 @@ components:
 
 ---
 
-### 2.3.4 Order Service Database (flipkart_order)
+### 2.3.4 Order Service Database (buynest_order)
 
 #### Proposed ER Diagram
 
@@ -1827,7 +1827,7 @@ components:
 
 ---
 
-### 2.3.5 Payment Service Database (flipkart_payment)
+### 2.3.5 Payment Service Database (buynest_payment)
 
 #### Proposed ER Diagram
 

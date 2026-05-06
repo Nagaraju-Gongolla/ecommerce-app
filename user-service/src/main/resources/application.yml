@@ -5,9 +5,9 @@ spring:
   application:
     name: user-service
   datasource:
-    url: jdbc:postgresql://localhost:5432/flipkart_user
+    url: jdbc:postgresql://localhost:5432/buynest_user
     username: postgres
-    password: postgres
+    password: admin
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
@@ -27,7 +27,7 @@ eureka:
     prefer-ip-address: true
 
 jwt:
-  secret: flipkart-secret-key-for-jwt-token-generation-must-be-at-least-256-bits-long
+  secret: buynest-secret-key-for-jwt-token-generation-must-be-at-least-256-bits-long
   expiration: 86400000
   refresh-expiration: 604800000
 
