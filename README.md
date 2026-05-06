@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # BuyNest E-Commerce Microservices Application
 
 A comprehensive BuyNest e-commerce application replica built with Spring Boot microservices architecture. This application demonstrates a production-ready e-commerce platform with complete user authentication, product catalog, shopping cart, order processing, and payment handling.
@@ -1216,3 +1217,7 @@ java -jar payment-service/target/payment-service-1.0.0-SNAPSHOT.jar
 ## License
 
 This project is for educational purposes.
+=======
+# ecommerce-app
+its a backend ecommerce code
+>>>>>>> f16850a17b09be53e3c3f440f54e15eef1c148bd
